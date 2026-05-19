@@ -1,0 +1,28 @@
+{
+  "name": "ar-test",
+  "version": "1.0.0",
+  "description": "Cross-device WebAR marker tracking prototype for iPhone and Android.",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5180 --strictPort",
+    "qr": "node scripts/make-qr.mjs"
+  },
+  "keywords": [
+    "webar",
+    "mindar",
+    "aframe",
+    "iphone",
+    "android"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.0.13"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

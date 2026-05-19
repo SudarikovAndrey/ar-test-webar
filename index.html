@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>AR Test Build</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <div id="app-shell" class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WebAR MVP</p>
+          <h1>AR Test Build</h1>
+        </div>
+        <a class="icon-link" href="marker.html" aria-label="Открыть маркер">
+          <span>Маркер</span>
+        </a>
+      </header>
+
+      <main class="panel" aria-label="AR controls">
+        <section class="status-card" aria-live="polite">
+          <span id="status-dot" class="status-dot idle"></span>
+          <p id="status">Готово к запуску. Откройте страницу по HTTPS и разрешите камеру.</p>
+        </section>
+
+        <div class="actions">
+          <button id="start-ar" class="primary">Запустить AR</button>
+          <button id="stop-ar" class="secondary" disabled>Стоп</button>
+          <button id="switch-camera" class="secondary" disabled>Камера</button>
+        </div>
+
+        <div class="test-strip">
+          <a href="marker.html">QR и target-карта</a>
+          <a href="assets/targets/card.png">Картинка маркера</a>
+        </div>
+      </main>
+    </div>
+
+    <div id="loading-overlay" class="ar-message hidden">Загрузка AR...</div>
+    <div id="scanning-overlay" class="scan-overlay hidden">
+      <div class="scan-frame"></div>
+      <p>Наведи камеру на target-карту</p>
+    </div>
+    <div id="error-overlay" class="ar-message hidden">Камера недоступна. Проверьте HTTPS и разрешения.</div>
+
+    <a-scene
+      id="ar-scene"
+      mindar-image="imageTargetSrc: assets/targets/card.mind; autoStart: false; uiLoading: #loading-overlay; uiScanning: #scanning-overlay; uiError: #error-overlay; filterMinCF: 0.0005; filterBeta: 0.02; warmupTolerance: 5; missTolerance: 8;"
+      embedded
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights: true; antialias: true; alpha: true;"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+      loading-screen="enabled: false"
+    >
+      <a-assets>
+        <img id="grid-texture" src="assets/grid.svg" alt="" />
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="target-anchor" mindar-image-target="targetIndex: 0">
+        <a-plane
+          src="#grid-texture"
+          position="0 0 0.015"
+          rotation="0 0 0"
+          width="1"
+          height="0.62"
+          material="transparent: true; opacity: 0.55; side: double;"
+        ></a-plane>
+
+        <a-torus
+          position="0 0 0.08"
+          rotation="90 0 0"
+          radius="0.33"
+          radius-tubular="0.012"
+          color="#18d5c8"
+          animation__spin="property: rotation; to: 90 0 360; loop: true; dur: 5200; easing: linear"
+        ></a-torus>
+
+        <a-box
+          position="0 0 0.2"
+          rotation="0 45 0"
+          depth="0.22"
+          height="0.22"
+          width="0.22"
+          color="#f7b733"
+          shadow="cast: true; receive: true"
+          animation__float="property: position; dir: alternate; dur: 1200; easing: easeInOutSine; loop: true; to: 0 0 0.31"
+          animation__twist="property: rotation; to: 0 405 360; loop: true; dur: 4800; easing: linear"
+        ></a-box>
+
+        <a-sphere position="-0.35 -0.18 0.1" radius="0.055" color="#ff5c8a"></a-sphere>
+        <a-sphere position="0.35 0.18 0.1" radius="0.055" color="#7c5cff"></a-sphere>
+        <a-cylinder position="0 -0.34 0.09" radius="0.035" height="0.26" rotation="90 0 0" color="#55a7ff"></a-cylinder>
+        <a-entity id="stress-rig"></a-entity>
+      </a-entity>
+    </a-scene>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

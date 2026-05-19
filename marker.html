@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AR Test Marker</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/marker.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="launch">
+        <p class="eyebrow">Launch QR</p>
+        <img class="qr" src="assets/launch-qr.svg" alt="QR-код для запуска AR-приложения" />
+        <a id="launch-url" href=".">Открыть приложение</a>
+      </section>
+
+      <section class="target">
+        <p class="eyebrow">Image Target</p>
+        <img class="target-image" src="assets/targets/card.png" alt="Image target для WebAR-трекинга" />
+      </section>
+    </main>
+
+    <script type="module">
+      const launchLink = document.querySelector("#launch-url");
+      const appUrl = new URL(".", window.location.href).href;
+
+      fetch("assets/launch-url.txt")
+        .then((response) => (response.ok ? response.text() : appUrl))
+        .then((url) => {
+          const cleanUrl = url.trim();
+          launchLink.href = cleanUrl;
+          launchLink.textContent = cleanUrl;
+        })
+        .catch(() => {
+          launchLink.href = appUrl;
+          launchLink.textContent = appUrl;
+        });
+    </script>
+  </body>
+</html>
