@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AR Test Marker</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="src/marker.css" />
+    <script type="module" crossorigin src="./assets/marker-DMgqSqgY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-wMinxHhO.js">
+    <link rel="stylesheet" crossorigin href="./assets/marker-BOxReUMD.css">
   </head>
   <body>
     <main class="page">
@@ -21,21 +23,5 @@
       </section>
     </main>
 
-    <script type="module">
-      const launchLink = document.querySelector("#launch-url");
-      const appUrl = new URL(".", window.location.href).href;
-
-      fetch("assets/launch-url.txt")
-        .then((response) => (response.ok ? response.text() : appUrl))
-        .then((url) => {
-          const cleanUrl = url.trim();
-          launchLink.href = cleanUrl;
-          launchLink.textContent = cleanUrl;
-        })
-        .catch(() => {
-          launchLink.href = appUrl;
-          launchLink.textContent = appUrl;
-        });
-    </script>
   </body>
 </html>

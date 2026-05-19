@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-wMinxHhO.js";var e=document.querySelector(`#launch-url`),t=new URL(`.`,window.location.href).href;fetch(`assets/launch-url.txt`).then(e=>e.ok?e.text():t).then(t=>{let n=t.trim();e.href=n,e.textContent=n}).catch(()=>{e.href=t,e.textContent=t});
